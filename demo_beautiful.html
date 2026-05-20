@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Language 花語心情 - 完整版</title>
+    <link rel="stylesheet" href="demo_beautiful.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 背景花瓣動畫 -->
+    <div class="petals-container" id="petalsContainer"></div>
+
+    <!-- 頂部狀態列 -->
+    <div class="top-status-bar">
+        <div class="user-info">
+            <div class="user-avatar" id="userAvatar">🌸</div>
+            <span class="username" id="username">花語使用者</span>
+        </div>
+        <div class="points-display">
+            <span class="points-icon">🌼</span>
+            <span class="points-value" id="pointsValue">0</span>
+            <span class="points-label">花朵點數</span>
+        </div>
+    </div>
+
+    <!-- 主導航 -->
+    <nav class="main-nav">
+        <div class="nav-brand">
+            <h1>🌸 Flower Language</h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-link active" data-page="home">首頁</a></li>
+            <li><a href="#gallery" class="nav-link" data-page="gallery">花語圖鑑</a></li>
+            <li><a href="#quiz" class="nav-link" data-page="quiz">心情量表</a></li>
+            <li><a href="#diary" class="nav-link" data-page="diary">我的日記</a></li>
+            <li><a href="#plaza" class="nav-link" data-page="plaza">心情廣場</a></li>
+            <li><a href="#shop" class="nav-link" data-page="shop">虛擬商店</a></li>
+            <li><a href="#achievements" class="nav-link" data-page="achievements">成就中心</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主要內容區 -->
+    <main class="main-content">
+        <!-- 首頁 -->
+        <section id="home" class="page-section active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h2 class="hero-title">用花語記錄心情</h2>
+                    <p class="hero-subtitle">每一朵花都有它的故事，每一份心情都值得被珍藏</p>
+                    <div class="hero-actions">
+                        <button class="cta-button primary" onclick="navigateToPage('quiz')">
+                            📋 開始心情測驗
+                        </button>
+                        <button class="cta-button secondary" onclick="navigateToPage('diary')">
+                            ✍️ 寫心情日記
+                        </button>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalDiaries">0</div>
+                            <div class="stat-label">篇日記</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="collectedFlowers">0</div>
+                            <div class="stat-label">種花朵</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalAchievements">0</div>
+                            <div class="stat-label">個成就</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h3 class="section-title">探索功能</h3>
+                <div class="features-grid">
+                    <div class="feature-card" onclick="navigateToPage('quiz')">
+                        <div class="feature-icon">📊</div>
+                        <h4>心情量表</h4>
+                        <p>透過科學問卷了解你的情緒狀態</p>
+                    </div>
+                    <div class="feature-card" onclick="navigateToPage('gallery')">
+                        <div class="feature-icon">🌺</div>
+                        <h4>花語圖鑑</h4>
+                        <p>探索 30+ 種花卉的美麗語言</p>
+                    </div>
+                    <div class="feature-card" onclick="navigateToPage('plaza')">
+                        <div class="feature-icon">💬</div>
+                        <h4>心情廣場</h4>
+                        <p>匿名分享與互動支持</p>
+                    </div>
+                    <div class="feature-card" onclick="navigateToPage('shop')">
+                        <div class="feature-icon">🏪</div>
+                        <h4>虛擬商店</h4>
+                        <p>用花朵點數兌換精美素材</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 花語圖鑑 -->
+        <section id="gallery" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">花語圖鑑</h2>
+                <p class="section-subtitle">探索花朵背後的美麗故事</p>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" id="flowerSearch" placeholder="搜尋花卉名稱或花語...">
+            </div>
+
+            <div class="flowers-grid" id="flowersGrid"></div>
+        </section>
+
+        <!-- 心情量表 -->
+        <section id="quiz" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">心情量表</h2>
+                <p class="section-subtitle">回答幾個問題，讓我們了解你此刻的心情</p>
+            </div>
+
+            <div class="quiz-container" id="quizContainer">
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quizProgress"></div>
+                    </div>
+                    <span class="progress-text"><span id="currentQuestion">1</span> / <span id="totalQuestions">8</span></span>
+                </div>
+
+                <div class="quiz-question-card">
+                    <h3 class="question-text" id="questionText"></h3>
+                    <div class="quiz-options" id="quizOptions"></div>
+                    <div class="quiz-nav">
+                        <button class="btn-secondary" id="prevBtn" onclick="prevQuestion()" style="display: none;">上一題</button>
+                        <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">下一題</button>
+                    </div>
+                </div>
+
+                <div class="quiz-result" id="quizResult" style="display: none;">
+                    <div class="result-flower">
+                        <div class="flower-display" id="resultFlowerIcon"></div>
+                        <h3 id="resultFlowerName"></h3>
+                    </div>
+                    <div class="result-description">
+                        <h4>你的心情分析</h4>
+                        <p id="resultDescription"></p>
+                        <div class="result-meaning">
+                            <strong>花語：</strong><span id="resultMeaning"></span>
+                        </div>
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn-primary" onclick="saveMoodResult()">💾 記錄到日記</button>
+                        <button class="btn-secondary" onclick="restartQuiz()">🔄 重新測驗</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 我的日記 -->
+        <section id="diary" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">我的日記</h2>
+                <p class="section-subtitle">用文字與花語記錄此刻的心情</p>
+            </div>
+
+            <div class="diary-container">
+                <div class="diary-editor">
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="edit">✍️ 編輯</button>
+                        <button class="tab-btn" data-tab="customize">🎨 客製化</button>
+                    </div>
+
+                    <div class="tab-content active" data-content="edit">
+                        <div class="editor-header">
+                            <select id="moodSelector" class="mood-selector">
+                                <option value="">選擇心情</option>
+                                <option value="happy">😊 開心</option>
+                                <option value="calm">😌 平靜</option>
+                                <option value="excited">🤩 興奮</option>
+                                <option value="sad">😢 難過</option>
+                                <option value="anxious">😰 焦慮</option>
+                                <option value="grateful">🙏 感恩</option>
+                                <option value="angry">😠 生氣</option>
+                                <option value="tired">😴 疲憊</option>
+                            </select>
+                        </div>
+
+                        <div class="flower-picker">
+                            <label>選擇一朵花：</label>
+                            <div class="flower-options" id="flowerPicker"></div>
+                        </div>
+
+                        <div class="diary-input">
+                            <label for="diaryTitle">標題</label>
+                            <input type="text" id="diaryTitle" placeholder="為今天的日記取個標題...">
+                            
+                            <label for="diaryContent">內容</label>
+                            <textarea id="diaryContent" rows="10" placeholder="寫下你的心情故事..."></textarea>
+                        </div>
+
+                        <div class="privacy-toggle">
+                            <label>
+                                <input type="checkbox" id="isPublic">
+                                <span>匿名公開到心情廣場（其他人可以看到並留言支持）</span>
+                            </label>
+                        </div>
+
+                        <div class="diary-actions">
+                            <button class="btn-primary" onclick="saveDiary()">💾 儲存日記 (+5 花朵)</button>
+                            <button class="btn-secondary" onclick="clearDiary()">🗑️ 清空</button>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" data-content="customize">
+                        <div class="customize-section">
+                            <h4>📷 日記封面</h4>
+                            <div class="cover-options" id="coverOptions">
+                                <div class="cover-item active" data-cover="default">預設</div>
+                            </div>
+                        </div>
+
+                        <div class="customize-section">
+                            <h4>🎨 背景樣式</h4>
+                            <div class="background-options" id="backgroundOptions">
+                                <div class="bg-item active" data-bg="default" style="background: linear-gradient(135deg, #FFF8E7 0%, #FFF0F5 100%);">預設</div>
+                            </div>
+                        </div>
+
+                        <div class="customize-section">
+                            <h4>✨ 裝飾貼紙</h4>
+                            <div class="sticker-options" id="stickerOptions">
+                                <div class="sticker-item" data-sticker="🌟">🌟</div>
+                                <div class="sticker-item" data-sticker="💫">💫</div>
+                                <div class="sticker-item" data-sticker="✨">✨</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="diary-list">
+                    <h3>我的日記</h3>
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" data-filter="all">全部</button>
+                        <button class="filter-btn" data-filter="private">私人</button>
+                        <button class="filter-btn" data-filter="public">公開</button>
+                    </div>
+                    <div id="diaryEntries" class="diary-entries">
+                        <p class="empty-state">還沒有日記，開始記錄你的第一篇吧！</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 心情廣場 -->
+        <section id="plaza" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">心情廣場</h2>
+                <p class="section-subtitle">匿名分享你的心情，給予他人溫暖支持</p>
+            </div>
+
+            <div class="plaza-filters">
+                <button class="filter-btn active" data-mood="all">全部</button>
+                <button class="filter-btn" data-mood="happy">😊 開心</button>
+                <button class="filter-btn" data-mood="calm">😌 平靜</button>
+                <button class="filter-btn" data-mood="sad">😢 難過</button>
+                <button class="filter-btn" data-mood="anxious">😰 焦慮</button>
+            </div>
+
+            <div class="plaza-grid" id="plazaGrid">
+                <p class="empty-state">還沒有公開貼文，成為第一個分享的人吧！</p>
+            </div>
+        </section>
+
+        <!-- 虛擬商店 -->
+        <section id="shop" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">虛擬商店</h2>
+                <p class="section-subtitle">用花朵點數兌換精美素材</p>
+                <div class="shop-balance">
+                    <span>你的花朵：</span>
+                    <strong id="shopPoints">0</strong> 🌼
+                </div>
+            </div>
+
+            <div class="shop-tabs">
+                <button class="tab-btn active" data-category="backgrounds">背景</button>
+                <button class="tab-btn" data-category="covers">封面</button>
+                <button class="tab-btn" data-category="stickers">貼紙</button>
+                <button class="tab-btn" data-category="frames">頭像框</button>
+                <button class="tab-btn" data-category="music">音樂</button>
+            </div>
+
+            <div class="shop-grid" id="shopGrid"></div>
+        </section>
+
+        <!-- 成就中心 -->
+        <section id="achievements" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">成就中心</h2>
+                <p class="section-subtitle">你的心情記錄旅程</p>
+                <div class="achievement-stats">
+                    <span>已解鎖：<strong id="unlockedCount">0</strong> / <strong id="totalCount">15</strong></span>
+                </div>
+            </div>
+
+            <div class="achievements-grid" id="achievementsGrid"></div>
+        </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="site-footer">
+        <p>© 2024 Flower Language 花語心情 | 用心感受每一刻</p>
+    </footer>
+
+    <!-- 模態窗口 - 貼文詳情 -->
+    <div class="modal" id="postModal">
+        <div class="modal-content post-detail">
+            <button class="modal-close" onclick="closePostModal()">✕</button>
+            <div id="postDetailContent"></div>
+        </div>
+    </div>
+
+    <!-- 通知提示 -->
+    <div id="notification" class="notification"></div>
+
+    <script src="demo_advanced.js"></script>
+</body>
+</html>

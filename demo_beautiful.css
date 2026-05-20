@@ -1,0 +1,2247 @@
+/* ==================== 夢幻療癒風格 CSS ==================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* 療癒色彩系統 - 豐富的粉彩漸層 */
+    --color-rose-light: #FFE5EC;
+    --color-rose: #FFB3C6;
+    --color-rose-deep: #FF8FA3;
+    --color-lavender-light: #F3E5F5;
+    --color-lavender: #E1BEE7;
+    --color-lavender-deep: #CE93D8;
+    --color-mint-light: #E0F2F1;
+    --color-mint: #B2DFDB;
+    --color-mint-deep: #80CBC4;
+    --color-peach-light: #FFF3E0;
+    --color-peach: #FFE0B2;
+    --color-peach-deep: #FFCC80;
+    --color-sky-light: #E1F5FE;
+    --color-sky: #B3E5FC;
+    --color-sky-deep: #81D4FA;
+    --color-cream: #FFFBF5;
+    
+    /* 發光色彩 */
+    --glow-rose: rgba(255, 179, 198, 0.6);
+    --glow-lavender: rgba(225, 190, 231, 0.6);
+    --glow-mint: rgba(178, 223, 219, 0.6);
+    --glow-gold: rgba(255, 215, 0, 0.5);
+    
+    /* 漸變定義 */
+    --gradient-primary: linear-gradient(135deg, 
+        var(--color-rose-light) 0%, 
+        var(--color-lavender-light) 50%, 
+        var(--color-mint-light) 100%);
+    --gradient-card: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(255, 255, 255, 0.7) 100%);
+    --gradient-button: linear-gradient(135deg,
+        var(--color-rose) 0%,
+        var(--color-lavender) 50%,
+        var(--color-mint) 100%);
+    --gradient-shine: linear-gradient(120deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.8) 50%,
+        rgba(255, 255, 255, 0) 100%);
+    
+    /* 文字色彩 */
+    --text-primary: #5D4E6D;
+    --text-secondary: #8B7FA8;
+    --text-light: #B8A8C7;
+    
+    /* 陰影系統 */
+    --shadow-soft: 0 8px 32px rgba(255, 179, 198, 0.15);
+    --shadow-medium: 0 12px 48px rgba(255, 179, 198, 0.25);
+    --shadow-strong: 0 20px 60px rgba(255, 179, 198, 0.35);
+    --shadow-glow: 0 0 30px rgba(255, 179, 198, 0.4);
+    --shadow-inner: inset 0 2px 8px rgba(255, 179, 198, 0.1);
+    
+    /* 字體 */
+    --font-heading: 'Comfortaa', cursive;
+    --font-body: 'Quicksand', sans-serif;
+    
+    /* 玻璃擬態 */
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-blur: blur(20px);
+}
+
+/* ==================== 全域重置與基礎 ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    background: var(--color-cream);
+}
+
+/* ==================== 動態漸變背景 ==================== */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: 
+        radial-gradient(circle at 20% 30%, var(--color-rose-light) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, var(--color-lavender-light) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, var(--color-mint-light) 0%, transparent 50%),
+        radial-gradient(circle at 90% 20%, var(--color-peach-light) 0%, transparent 50%),
+        linear-gradient(135deg, var(--color-cream) 0%, #FFF5F7 100%);
+    animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+}
+
+/* 水彩紋理層 */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 179, 198, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(225, 190, 231, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 50% 50%, rgba(178, 223, 219, 0.03) 0%, transparent 30%);
+    opacity: 0.6;
+}
+
+/* ==================== 升級的花瓣動畫 ==================== */
+.petals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50% 0 50% 0;
+    opacity: 0;
+    animation: petalFall linear infinite;
+    filter: blur(0.5px);
+}
+
+@keyframes petalFall {
+    0% {
+        transform: translateY(-100px) rotate(0deg) scale(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+        transform: translateY(0) rotate(45deg) scale(1);
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* 發光粒子效果 */
+.petals-container::before,
+.petals-container::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle, rgba(255, 215, 0, 0.4) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: sparkle 8s ease-in-out infinite;
+    opacity: 0.3;
+}
+
+.petals-container::after {
+    background-size: 80px 80px;
+    animation-delay: 4s;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.2; transform: translateY(0); }
+    50% { opacity: 0.5; transform: translateY(-20px); }
+}
+
+/* ==================== 玻璃擬態頂部狀態列 ==================== */
+.top-status-bar {
+    position: sticky;
+    top: 0;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-soft), 0 1px 0 var(--glass-border);
+    z-index: 200;
+    border-bottom: 1px solid var(--glass-border);
+    animation: slideDown 0.6s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: fadeInLeft 0.8s ease 0.2s both;
+}
+
+.user-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--gradient-button);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: var(--shadow-medium), 0 0 20px var(--glow-rose);
+    animation: float 3s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+.user-avatar::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: var(--gradient-shine);
+    animation: shine 3s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.username {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--text-primary);
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.points-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    padding: 10px 20px;
+    border-radius: 25px;
+    box-shadow: var(--shadow-soft), var(--shadow-inner);
+    border: 1px solid var(--glass-border);
+    animation: fadeInRight 0.8s ease 0.2s both;
+    position: relative;
+    overflow: hidden;
+}
+
+.points-display::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    to { left: 100%; }
+}
+
+.points-icon {
+    font-size: 24px;
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.points-value {
+    font-size: 24px;
+    font-weight: 700;
+    background: var(--gradient-button);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 4px rgba(255, 179, 198, 0.3));
+}
+
+.points-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* ==================== 玻璃擬態導航 ==================== */
+.main-nav {
+    position: sticky;
+    top: 78px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    padding: 20px 5%;
+    box-shadow: var(--shadow-soft);
+    z-index: 100;
+    border-bottom: 1px solid var(--glass-border);
+    animation: slideDown 0.6s ease 0.1s both;
+}
+
+.nav-brand h1 {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    background: var(--gradient-button);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+    font-weight: 700;
+    filter: drop-shadow(0 2px 8px rgba(255, 179, 198, 0.4));
+    animation: fadeIn 1s ease;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 14px;
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-button);
+    transition: left 0.4s ease;
+    z-index: -1;
+}
+
+.nav-link:hover::before,
+.nav-link.active::before {
+    left: 0;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium), 0 0 20px var(--glow-rose);
+}
+
+/* ==================== 主要內容區 ==================== */
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 5%;
+    position: relative;
+    z-index: 2;
+}
+
+.page-section {
+    display: none;
+    animation: pageEnter 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-section.active {
+    display: block;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==================== 區塊標題 ==================== */
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: fadeInUp 0.8s ease;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 48px;
+    background: var(--gradient-button);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+    font-weight: 700;
+    filter: drop-shadow(0 4px 12px rgba(255, 179, 198, 0.4));
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 4px;
+    background: var(--gradient-button);
+    border-radius: 2px;
+    box-shadow: 0 0 20px var(--glow-rose);
+}
+
+.section-subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* ==================== 夢幻卡片系統 ==================== */
+.feature-card,
+.flower-card,
+.diary-editor,
+.diary-list,
+.plaza-post,
+.shop-item,
+.achievement-card,
+.quiz-question-card,
+.stat-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before,
+.flower-card::before,
+.plaza-post::before,
+.shop-item::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.feature-card:hover::before,
+.flower-card:hover::before,
+.plaza-post:hover::before,
+.shop-item:hover::before {
+    opacity: 1;
+    animation: rotate 8s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.feature-card:hover,
+.flower-card:hover,
+.plaza-post:hover,
+.shop-item:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: var(--shadow-strong), 0 0 40px var(--glow-rose);
+    border-color: rgba(255, 179, 198, 0.6);
+}
+
+/* ==================== 首頁英雄區 ==================== */
+.hero-section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 64px;
+    background: var(--gradient-button);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 24px;
+    font-weight: 700;
+    filter: drop-shadow(0 4px 12px rgba(255, 179, 198, 0.5));
+    animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.hero-subtitle {
+    font-size: 22px;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    font-weight: 500;
+    animation: fadeIn 1s ease 0.3s both;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 60px;
+    animation: fadeInUp 1s ease 0.5s both;
+}
+
+/* ==================== 夢幻按鈕 ==================== */
+.cta-button,
+.btn-primary {
+    padding: 18px 40px;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: var(--font-body);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-medium);
+}
+
+.cta-button.primary,
+.btn-primary {
+    background: var(--gradient-button);
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cta-button::before,
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s ease;
+}
+
+.cta-button:hover::before,
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.cta-button:hover,
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: var(--shadow-strong), 0 0 30px var(--glow-rose);
+}
+
+.cta-button:active,
+.btn-primary:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+.cta-button.secondary,
+.btn-secondary {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    color: var(--text-primary);
+    border: 2px solid var(--glass-border);
+}
+
+.cta-button.secondary:hover,
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: var(--color-rose);
+}
+
+/* ==================== 統計卡片 ==================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 28px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    padding: 32px 24px;
+    text-align: center;
+    animation: fadeInUp 0.8s ease backwards;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+
+.stat-number {
+    font-size: 48px;
+    font-weight: 700;
+    background: var(--gradient-button);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 2px 8px rgba(255, 179, 198, 0.4));
+}
+
+.stat-label {
+    font-size: 15px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+/* ==================== 功能卡片網格 ==================== */
+.features-grid,
+.flowers-grid,
+.plaza-grid,
+.shop-grid,
+.achievements-grid {
+    display: grid;
+    gap: 32px;
+}
+
+.features-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.flowers-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.plaza-grid,
+.shop-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.achievements-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+/* 功能卡片內容 */
+.feature-card {
+    padding: 40px 32px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.feature-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 4px 8px rgba(255, 179, 198, 0.3));
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.feature-card h4 {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.feature-card p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ==================== 搜尋列 ==================== */
+.search-bar {
+    max-width: 650px;
+    margin: 0 auto 50px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 18px 28px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 2px solid var(--glass-border);
+    border-radius: 30px;
+    font-size: 16px;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-soft);
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: var(--color-rose);
+    box-shadow: var(--shadow-medium), 0 0 30px var(--glow-rose);
+    transform: translateY(-2px);
+}
+
+.search-bar input::placeholder {
+    color: var(--text-light);
+}
+
+/* ==================== 花卉卡片 ==================== */
+.flower-card {
+    padding: 32px 28px;
+    cursor: pointer;
+}
+
+.flower-card-icon {
+    font-size: 64px;
+    text-align: center;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 4px 12px rgba(255, 179, 198, 0.4));
+    animation: sway 3s ease-in-out infinite;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+.flower-card-name {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.flower-card-meaning {
+    text-align: center;
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+
+.flower-card-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* ==================== 響應式設計 ==================== */
+@media (max-width: 1024px) {
+    .hero-title { font-size: 48px; }
+    .section-title { font-size: 38px; }
+}
+
+@media (max-width: 768px) {
+    .top-status-bar {
+        flex-direction: column;
+        gap: 14px;
+        padding: 14px 5%;
+    }
+    
+    .main-nav { top: 110px; }
+    
+    .nav-menu {
+        gap: 8px;
+        justify-content: center;
+    }
+    
+    .nav-link {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+    
+    .hero-title { font-size: 38px; }
+    .section-title { font-size: 32px; }
+    
+    .hero-actions {
+        flex-direction: column;
+        gap: 14px;
+    }
+    
+    .cta-button {
+        width: 100%;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==================== 心情量表樣式 ==================== */
+.quiz-container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.quiz-progress {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    animation: fadeInDown 0.6s ease;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 16px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-inner);
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gradient-button);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 20px var(--glow-rose);
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    animation: progressShine 2s ease-in-out infinite;
+}
+
+@keyframes progressShine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.progress-text {
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    font-size: 16px;
+}
+
+.quiz-question-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    padding: 50px 40px;
+    border-radius: 30px;
+    box-shadow: var(--shadow-medium);
+    border: 1px solid var(--glass-border);
+    animation: scaleIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.question-text {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    color: var(--text-primary);
+    margin-bottom: 40px;
+    text-align: center;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.quiz-option {
+    padding: 24px 28px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--glass-border);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.quiz-option::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-button);
+    transition: left 0.4s ease;
+    z-index: -1;
+    opacity: 0.2;
+}
+
+.quiz-option:hover {
+    transform: translateX(8px);
+    border-color: var(--color-rose);
+    box-shadow: var(--shadow-soft);
+}
+
+.quiz-option:hover::before {
+    left: 0;
+}
+
+.quiz-option.selected {
+    background: var(--gradient-button);
+    color: white;
+    border-color: transparent;
+    transform: scale(1.02);
+    box-shadow: var(--shadow-medium), 0 0 30px var(--glow-rose);
+}
+
+.quiz-nav {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+}
+
+.quiz-nav button {
+    flex: 1;
+    max-width: 200px;
+}
+
+/* 測驗結果 */
+.quiz-result {
+    text-align: center;
+}
+
+.result-flower {
+    margin-bottom: 40px;
+    animation: resultEnter 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes resultEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.5) rotate(-180deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.flower-display {
+    font-size: 140px;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 8px 20px rgba(255, 179, 198, 0.5));
+    animation: flowerPulse 2s ease-in-out infinite;
+}
+
+@keyframes flowerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.result-flower h3 {
+    font-family: var(--font-heading);
+    font-size: 38px;
+    background: var(--gradient-button);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.result-description {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    padding: 40px;
+    border-radius: 25px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--glass-border);
+    animation: fadeInUp 0.8s ease 0.3s both;
+}
+
+.result-description h4 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.result-description p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.result-meaning {
+    margin-top: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--color-rose-light), var(--color-lavender-light));
+    border-radius: 16px;
+    box-shadow: var(--shadow-inner);
+}
+
+.result-meaning strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.result-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease 0.5s both;
+}
+
+/* ==================== 日記編輯器樣式 ==================== */
+.diary-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.diary-editor,
+.diary-list {
+    padding: 40px;
+    animation: fadeInUp 0.6s ease backwards;
+}
+
+.diary-editor { animation-delay: 0.1s; }
+.diary-list { animation-delay: 0.2s; }
+
+.editor-tabs,
+.shop-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+    border-bottom: 2px solid rgba(255, 179, 198, 0.2);
+    padding-bottom: 8px;
+}
+
+.tab-btn {
+    padding: 14px 28px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-light);
+    transition: all 0.3s ease;
+    border-radius: 12px 12px 0 0;
+    position: relative;
+    font-family: var(--font-body);
+}
+
+.tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: var(--gradient-button);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.tab-btn.active {
+    color: var(--text-primary);
+    background: rgba(255, 179, 198, 0.1);
+}
+
+.tab-btn.active::after {
+    width: 80%;
+}
+
+.tab-content {
+    display: none;
+    animation: tabEnter 0.4s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes tabEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 心情選擇器 */
+.mood-selector {
+    width: 100%;
+    padding: 16px 24px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--glass-border);
+    border-radius: 20px;
+    font-size: 16px;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    box-shadow: var(--shadow-inner);
+}
+
+.mood-selector:focus {
+    outline: none;
+    border-color: var(--color-rose);
+    box-shadow: var(--shadow-soft), 0 0 20px var(--glow-rose);
+}
+
+.mood-selector option {
+    padding: 12px;
+    background: white;
+}
+
+/* 花朵選擇器 */
+.flower-picker {
+    margin-bottom: 28px;
+}
+
+.flower-picker label {
+    display: block;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    font-size: 15px;
+}
+
+.flower-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.flower-option {
+    padding: 14px 22px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--glass-border);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 28px;
+    position: relative;
+    overflow: hidden;
+}
+
+.flower-option::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: var(--gradient-button);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+.flower-option:hover {
+    transform: scale(1.15) rotate(5deg);
+    border-color: var(--color-rose);
+}
+
+.flower-option:hover::before {
+    width: 200%;
+    height: 200%;
+}
+
+.flower-option.selected {
+    background: var(--gradient-button);
+    border-color: transparent;
+    transform: scale(1.2);
+    box-shadow: var(--shadow-medium), 0 0 25px var(--glow-rose);
+    animation: selectedPulse 1s ease infinite;
+}
+
+@keyframes selectedPulse {
+    0%, 100% { box-shadow: var(--shadow-medium), 0 0 25px var(--glow-rose); }
+    50% { box-shadow: var(--shadow-strong), 0 0 35px var(--glow-rose); }
+}
+
+/* 日記輸入框 */
+.diary-input {
+    margin-bottom: 28px;
+}
+
+.diary-input label {
+    display: block;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.diary-input input,
+.diary-input textarea {
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--glass-border);
+    border-radius: 18px;
+    font-size: 15px;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-inner);
+}
+
+.diary-input textarea {
+    resize: vertical;
+    min-height: 180px;
+    line-height: 1.7;
+}
+
+.diary-input input:focus,
+.diary-input textarea:focus {
+    outline: none;
+    border-color: var(--color-rose);
+    box-shadow: var(--shadow-soft), 0 0 25px var(--glow-rose);
+    transform: translateY(-2px);
+}
+
+.diary-input input::placeholder,
+.diary-input textarea::placeholder {
+    color: var(--text-light);
+}
+
+/* 隱私切換 */
+.privacy-toggle {
+    margin-bottom: 28px;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--color-rose-light), var(--color-lavender-light));
+    border-radius: 16px;
+    box-shadow: var(--shadow-inner);
+}
+
+.privacy-toggle label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 15px;
+}
+
+.privacy-toggle input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    accent-color: var(--color-rose);
+}
+
+/* 客製化選項 */
+.customize-section {
+    margin-bottom: 36px;
+}
+
+.customize-section h4 {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.background-options,
+.cover-options,
+.sticker-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 14px;
+}
+
+.bg-item,
+.cover-item {
+    height: 90px;
+    border-radius: 16px;
+    border: 3px solid var(--glass-border);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.bg-item::after,
+.cover-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 3px;
+    background: var(--gradient-button);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.bg-item:hover,
+.cover-item:hover {
+    transform: scale(1.08);
+    box-shadow: var(--shadow-medium);
+}
+
+.bg-item.active,
+.cover-item.active {
+    border-color: transparent;
+    transform: scale(1.05);
+    box-shadow: var(--shadow-strong), 0 0 30px var(--glow-rose);
+}
+
+.bg-item.active::after,
+.cover-item.active::after {
+    opacity: 1;
+}
+
+.sticker-options {
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+}
+
+.sticker-item {
+    font-size: 36px;
+    padding: 16px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--glass-border);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.sticker-item:hover {
+    transform: scale(1.2) rotate(10deg);
+    border-color: var(--color-rose);
+    box-shadow: var(--shadow-medium);
+}
+
+/* 日記列表 */
+.diary-list h3 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    font-weight: 700;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--glass-border);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+}
+
+.filter-btn.active {
+    background: var(--gradient-button);
+    color: white;
+    border-color: transparent;
+    box-shadow: var(--shadow-soft);
+}
+
+.diary-entries {
+    max-height: 650px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.diary-entries::-webkit-scrollbar {
+    width: 8px;
+}
+
+.diary-entries::-webkit-scrollbar-track {
+    background: rgba(255, 179, 198, 0.1);
+    border-radius: 10px;
+}
+
+.diary-entries::-webkit-scrollbar-thumb {
+    background: var(--gradient-button);
+    border-radius: 10px;
+}
+
+.diary-entry {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 24px;
+    border-radius: 18px;
+    margin-bottom: 18px;
+    border-left: 5px solid;
+    border-image: var(--gradient-button) 1;
+    transition: all 0.4s ease;
+    box-shadow: var(--shadow-soft);
+}
+
+.diary-entry:hover {
+    transform: translateX(8px);
+    box-shadow: var(--shadow-medium);
+}
+
+.diary-entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.diary-entry-title {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.diary-entry-mood {
+    font-size: 24px;
+    filter: drop-shadow(0 2px 4px rgba(255, 179, 198, 0.3));
+}
+
+.diary-entry-flower {
+    font-size: 17px;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.diary-entry-content {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.diary-entry-date {
+    font-size: 12px;
+    color: var(--text-light);
+    text-align: right;
+    font-weight: 500;
+}
+
+.diary-entry-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: var(--gradient-button);
+    color: white;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 10px;
+    box-shadow: var(--shadow-soft);
+}
+
+/* ==================== 社交廣場樣式 ==================== */
+.plaza-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.plaza-post {
+    padding: 32px;
+    cursor: pointer;
+    animation: fadeInUp 0.6s ease backwards;
+}
+
+.plaza-post:nth-child(1) { animation-delay: 0.1s; }
+.plaza-post:nth-child(2) { animation-delay: 0.2s; }
+.plaza-post:nth-child(3) { animation-delay: 0.3s; }
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.author-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--gradient-button);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: var(--shadow-soft), 0 0 15px var(--glow-rose);
+}
+
+.author-name {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 15px;
+}
+
+.post-mood {
+    font-size: 28px;
+    filter: drop-shadow(0 2px 6px rgba(255, 179, 198, 0.4));
+}
+
+.post-content {
+    margin-bottom: 20px;
+}
+
+.post-title {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.post-text {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.post-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px;
+    border-top: 2px solid rgba(255, 179, 198, 0.15);
+}
+
+.post-reactions {
+    display: flex;
+    gap: 14px;
+}
+
+.reaction-btn {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--glass-border);
+    padding: 8px 14px;
+    border-radius: 16px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.reaction-btn:hover {
+    transform: scale(1.15);
+    border-color: var(--color-rose);
+    box-shadow: var(--shadow-soft);
+}
+
+.reaction-btn:active {
+    transform: scale(0.95);
+}
+
+/* ==================== 虛擬商店樣式 ==================== */
+.shop-balance {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    padding: 20px 32px;
+    border-radius: 25px;
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 18px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-soft);
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.shop-balance strong {
+    background: var(--gradient-button);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.shop-item {
+    padding: 28px 24px;
+    text-align: center;
+    animation: fadeInUp 0.6s ease backwards;
+}
+
+.shop-item:nth-child(1) { animation-delay: 0.05s; }
+.shop-item:nth-child(2) { animation-delay: 0.1s; }
+.shop-item:nth-child(3) { animation-delay: 0.15s; }
+.shop-item:nth-child(4) { animation-delay: 0.2s; }
+
+.item-preview {
+    width: 100%;
+    height: 130px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    box-shadow: var(--shadow-inner);
+    position: relative;
+    overflow: hidden;
+}
+
+.item-preview::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-shine);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.shop-item:hover .item-preview::before {
+    opacity: 0.3;
+    animation: shine 1.5s ease-in-out infinite;
+}
+
+.item-name {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-family: var(--font-heading);
+}
+
+.item-price {
+    background: var(--gradient-button);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.item-status {
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    font-family: var(--font-body);
+}
+
+.item-status.owned {
+    background: linear-gradient(135deg, var(--color-mint), var(--color-mint-deep));
+    color: white;
+    box-shadow: var(--shadow-soft);
+}
+
+.item-status.buy {
+    background: var(--gradient-button);
+    color: white;
+    box-shadow: var(--shadow-soft);
+}
+
+.item-status.buy:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--shadow-medium), 0 0 25px var(--glow-rose);
+}
+
+.item-status.locked {
+    background: rgba(200, 200, 200, 0.3);
+    color: var(--text-light);
+    cursor: not-allowed;
+}
+
+/* ==================== 成就中心樣式 ==================== */
+.achievement-stats {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    padding: 20px 32px;
+    border-radius: 25px;
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 18px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-soft);
+    font-weight: 600;
+}
+
+.achievement-card {
+    padding: 32px 28px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeInUp 0.6s ease backwards;
+}
+
+.achievement-card:nth-child(1) { animation-delay: 0.05s; }
+.achievement-card:nth-child(2) { animation-delay: 0.1s; }
+.achievement-card:nth-child(3) { animation-delay: 0.15s; }
+
+.achievement-card.unlocked {
+    border: 2px solid;
+    border-image: var(--gradient-button) 1;
+    box-shadow: var(--shadow-medium), 0 0 40px var(--glow-gold);
+}
+
+.achievement-card.locked {
+    opacity: 0.5;
+    filter: grayscale(80%);
+}
+
+.achievement-icon {
+    font-size: 72px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 4px 12px rgba(255, 179, 198, 0.4));
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+.achievement-card.unlocked .achievement-icon {
+    animation: iconFloat 3s ease-in-out infinite, glow 2s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+    0%, 100% { filter: drop-shadow(0 4px 12px rgba(255, 215, 0, 0.4)); }
+    50% { filter: drop-shadow(0 4px 20px rgba(255, 215, 0, 0.8)); }
+}
+
+.achievement-name {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.achievement-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 14px;
+    line-height: 1.6;
+}
+
+.achievement-reward {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--color-peach), var(--color-peach-deep));
+    border-radius: 18px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: var(--shadow-soft);
+    display: inline-block;
+}
+
+.achievement-card.unlocked .achievement-reward {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: white;
+    animation: rewardPulse 2s ease-in-out infinite;
+}
+
+@keyframes rewardPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ==================== 模態窗口 ==================== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(93, 78, 109, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    animation: modalFadeIn 0.4s ease;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    padding: 50px;
+    border-radius: 30px;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: var(--shadow-strong);
+    border: 1px solid var(--glass-border);
+    animation: modalSlideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    background: var(--color-rose);
+    color: white;
+    transform: rotate(90deg);
+    box-shadow: var(--shadow-soft);
+}
+
+/* 留言區 */
+.comments-section {
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 2px solid rgba(255, 179, 198, 0.2);
+}
+
+.comments-section h4 {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    font-weight: 700;
+}
+
+.comment-form {
+    margin-bottom: 28px;
+}
+
+.comment-input {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--glass-border);
+    border-radius: 18px;
+    font-family: var(--font-body);
+    resize: vertical;
+    min-height: 90px;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    font-size: 15px;
+}
+
+.comment-input:focus {
+    outline: none;
+    border-color: var(--color-rose);
+    box-shadow: var(--shadow-soft), 0 0 20px var(--glow-rose);
+}
+
+.comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.comment {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    animation: commentEnter 0.4s ease;
+}
+
+@keyframes commentEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.comment-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.comment-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--gradient-button);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    box-shadow: var(--shadow-soft);
+}
+
+.comment-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.comment-text {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.comment-time {
+    font-size: 12px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* ==================== 通知系統 ==================== */
+.notification {
+    position: fixed;
+    top: 120px;
+    right: -450px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    padding: 24px 36px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-strong);
+    border-left: 5px solid;
+    z-index: 10000;
+    transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    max-width: 400px;
+    border: 1px solid var(--glass-border);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.notification.show {
+    right: 40px;
+    animation: notificationShake 0.5s ease;
+}
+
+@keyframes notificationShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.notification.success {
+    border-left-color: #4CAF50;
+}
+
+.notification.error {
+    border-left-color: #FF6B6B;
+}
+
+.notification.info {
+    border-left-color: var(--color-sky-deep);
+}
+
+/* ==================== 空狀態 ==================== */
+.empty-state {
+    text-align: center;
+    color: var(--text-light);
+    padding: 80px 30px;
+    font-style: italic;
+    font-size: 16px;
+}
+
+/* ==================== 頁尾 ==================== */
+.site-footer {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    padding: 40px 5%;
+    text-align: center;
+    color: var(--text-secondary);
+    border-top: 2px solid rgba(255, 179, 198, 0.2);
+    margin-top: 100px;
+    box-shadow: 0 -4px 20px rgba(255, 179, 198, 0.1);
+    font-weight: 600;
+}
+
+/* ==================== 完整響應式設計 ==================== */
+@media (max-width: 1024px) {
+    .diary-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-title { font-size: 52px; }
+    .section-title { font-size: 40px; }
+}
+
+@media (max-width: 768px) {
+    .top-status-bar {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px 5%;
+    }
+    
+    .main-nav {
+        top: 140px;
+        padding: 16px 5%;
+    }
+    
+    .nav-brand h1 {
+        font-size: 24px;
+    }
+    
+    .nav-menu {
+        gap: 8px;
+        justify-content: center;
+    }
+    
+    .nav-link {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+    
+    .main-content {
+        padding: 40px 5%;
+    }
+    
+    .hero-title { font-size: 42px; }
+    .section-title { font-size: 34px; }
+    
+    .hero-actions {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .cta-button {
+        width: 100%;
+    }
+    
+    .features-grid,
+    .flowers-grid,
+    .plaza-grid,
+    .shop-grid,
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .quiz-question-card {
+        padding: 32px 24px;
+    }
+    
+    .question-text {
+        font-size: 22px;
+    }
+    
+    .modal-content {
+        padding: 32px 24px;
+        margin: 20px;
+    }
+    
+    .notification {
+        max-width: 90%;
+        right: -100%;
+    }
+    
+    .notification.show {
+        right: 5%;
+    }
+}
+
+/* ==================== 額外的微動畫 ==================== */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
